@@ -31,14 +31,15 @@ function handle_error() {
     esac
     
     echo "Try '$0 -h' for more information" >&2
-    exit $error_code
+    exit "$error_code"
 }
 
 # Function to process the input file/stream
 function process_input() {
     local line_num=0
     
-    while IFS= read -r line; do
+    # "|| [[ -n $line ]]" keeps a last line that has no trailing newline.
+    while IFS= read -r line || [[ -n "$line" ]]; do
         ((line_num++))
         
         if [[ "${line,,}" == *"${pattern,,}"* ]]; then

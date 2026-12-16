@@ -26,7 +26,7 @@
 1. **Clone the repository**  
    ```bash
    git clone https://github.com/98-Anas/fawry_tasks.git
-   cd fawry_tasks/custom_command_tasks
+   cd fawry_tasks/custom_command_task
    ```
 2. **Make the script executable**  
    ```bash
